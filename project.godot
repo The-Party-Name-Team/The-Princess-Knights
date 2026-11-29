@@ -44,6 +44,7 @@ directories/dch_directory={
 }
 directories/dtl_directory={
 "first_dialog": "res://first_dialog.dtl",
+"timeline_0_0": "res://resources/dialogic/timelines/timeline_0_0.dtl",
 "timeline_0_1": "res://resources/dialogic/timelines/timeline_0_1.dtl",
 "timeline_1_0": "res://resources/dialogic/timelines/timeline_1_0.dtl",
 "timeline_1_1": "res://resources/dialogic/timelines/timeline_1_1.dtl",
@@ -96,7 +97,7 @@ audio/channel_defaults={
 }
 }
 variables={
-"choice": 0.0
+"chapter_0_extended": false
 }
 
 [display]

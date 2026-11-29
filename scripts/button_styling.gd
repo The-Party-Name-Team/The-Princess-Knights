@@ -7,6 +7,7 @@ extends Control
 }
 @export var _texture_label: TextureRect
 @export var _button: Control
+@export var _hover_sound: AudioStream
 
 @export var _hover_anim_duration: float = 0.1
 
@@ -36,15 +37,20 @@ func _ready() -> void:
 			print(_init_position)
 	
 func _on_mouse_enter() -> void:
+	if _hover_sound != null:
+		var audioplay := SingleUseAudioStreamPlayer.new()
+		audioplay.stream = _hover_sound
+		add_child(audioplay)
+		audioplay.play()
 	if not _event_textures.get("hover") == null:
 		_texture_label.texture = _event_textures.get("hover")
-		if _has_tween_position:
-			var _btn_tween := _texture_label.create_tween()
-			_btn_tween.tween_property(_texture_label, "position", _final_position, _hover_anim_duration)
+	if _has_tween_position:
+		var _btn_tween := _texture_label.create_tween()
+		_btn_tween.tween_property(_texture_label, "position", _final_position, _hover_anim_duration)
 	
 func _on_mouse_exit() -> void:
 	if not _event_textures.get("base") == null:
 		_texture_label.texture = _event_textures.get("base")
-		if _has_tween_position:
-			var _btn_tween := _texture_label.create_tween()
-			_btn_tween.tween_property(_texture_label, "position", _init_position, _hover_anim_duration)
+	if _has_tween_position:
+		var _btn_tween := _texture_label.create_tween()
+		_btn_tween.tween_property(_texture_label, "position", _init_position, _hover_anim_duration)
